@@ -12,6 +12,8 @@ else()
     # 2. look for the SDL3-shared component, and
     # 3. fail if the shared component cannot be found.
     find_package(SDL3 REQUIRED CONFIG REQUIRED COMPONENTS SDL3-shared)
+    find_package(OpenGL)
+    find_package(GLEW)
 endif()
 
 # Create your game executable target as usual
@@ -19,3 +21,5 @@ add_executable(fraya WIN32 main.c)
 
 # Link to the actual SDL3 library.
 target_link_libraries(fraya PRIVATE SDL3::SDL3)
+target_link_libraries(fraya PRIVATE OpenGL::OpenGL)
+target_link_libraries(fraya PRIVATE GLEW::GLEW)
